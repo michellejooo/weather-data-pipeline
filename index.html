@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Engineer Portfolio</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg: #080D19;
+            --surface: #101827;
+            --surface-light: #172338;
+            --primary: #4F8CFF;
+            --accent: #36D6C3;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --border: rgba(148,163,184,.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(8,13,25,.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk';
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(79,140,255,.13), transparent 30%),
+                radial-gradient(circle at 10% 80%, rgba(54,214,195,.08), transparent 30%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk';
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 550px;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 23px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3475ec;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* CODE CARD */
+
+        .code-card {
+            background: #0D1728;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.3);
+            transform: rotate(2deg);
+        }
+
+        .code-header {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #F87171;
+        }
+
+        .dot:nth-child(2) { background: #FBBF24; }
+        .dot:nth-child(3) { background: #34D399; }
+
+        .code-card pre {
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 2;
+            white-space: pre-wrap;
+            color: #A8B8D0;
+        }
+
+        .code-blue { color: #60A5FA; }
+        .code-green { color: #34D399; }
+        .code-purple { color: #C084FC; }
+
+        /* GENERAL SECTION */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk';
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .about-highlight {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+        }
+
+        .highlight-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .highlight-item:last-child {
+            border: none;
+        }
+
+        .highlight-item strong {
+            display: block;
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .highlight-item span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* SKILLS */
+
+        #skills {
+            background: #0B1220;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 25px;
+            border-radius: 13px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-family: 'Space Grotesk';
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(79,140,255,.12);
+            color: #8DB5FF;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* PROJECTS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+
+        .project-visual {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle, rgba(79,140,255,.2), transparent 65%),
+                #111D30;
+            font-size: 55px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-status {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .project-content h3 {
+            font-family: 'Space Grotesk';
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* LEARNING JOURNEY */
+
+        #journey {
+            background: #0B1220;
+        }
+
+        .journey-list {
+            max-width: 750px;
+            border-left: 2px solid var(--primary);
+            margin-left: 10px;
+        }
+
+        .journey-item {
+            position: relative;
+            padding: 0 0 35px 30px;
+        }
+
+        .journey-item::before {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            left: -7px;
+            top: 7px;
+        }
+
+        .journey-item h3 {
+            font-family: 'Space Grotesk';
+            margin-bottom: 5px;
+        }
+
+        .journey-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(79,140,255,.17), transparent 60%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 65px 25px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 15px auto 30px;
+            max-width: 550px;
+        }
+
+        footer {
+            padding: 25px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .code-card {
+                transform: none;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: var(--surface);
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#home" class="logo">DATA<span>.</span>PORTFOLIO</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="container hero-grid">
+
+            <div>
+                <div class="eyebrow">Hello, I'm</div>
+
+                <h1>
+                    Building the Future
+                    <span>Through Data.</span>
+                </h1>
+
+                <p class="hero-description">
+                    An aspiring Data Engineer passionate about
+                    building data pipelines, managing databases,
+                    and transforming raw data into meaningful
+                    and reliable information.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Explore Projects →
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <pre>
+<span class="code-purple">class</span> DataEngineer:
+
+    <span class="code-blue">def</span> __init__(self):
+
+        self.name = <span class="code-green">"Your Name"</span>
+        self.role = <span class="code-green">"Aspiring Data Engineer"</span>
+
+        self.skills = [
+            <span class="code-green">"Python"</span>,
+            <span class="code-green">"SQL"</span>,
+            <span class="code-green">"Data Pipeline"</span>,
+            <span class="code-green">"Data Warehouse"</span>
+        ]
+
+    <span class="code-blue">def</span> build_pipeline(self):
+        <span class="code-purple">return</span> <span class="code-green">"Turning data into value"</span>
+                </pre>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+
+            <div class="section-label">01 / About Me</div>
+            <h2 class="section-title">A Little About Me</h2>
+
+            <div class="about-grid">
+
+                <div class="about-text">
+                    <p>
+                        I am an Information Technology student
+                        interested in Data Engineering and
+                        the development of data-driven systems.
+                    </p>
+
+                    <p>
+                        I am currently developing my technical
+                        skills in Python, SQL, database management,
+                        data processing, and data warehouse
+                        development through hands-on projects.
+                    </p>
+
+                    <p>
+                        My goal is to build reliable data systems
+                        that transform raw information into
+                        structured and accessible data.
+                    </p>
+                </div>
+
+                <div class="about-highlight">
+
+                    <div class="highlight-item">
+                        <strong>Career Interest</strong>
+                        <span>Data Engineering</span>
+                    </div>
+
+                    <div class="highlight-item">
+                        <strong>Currently Learning</strong>
+                        <span>Python, SQL & Data Warehouse</span>
+                    </div>
+
+                    <div class="highlight-item">
+                        <strong>Focus</strong>
+                        <span>Data Processing & Pipeline Development</span>
+                    </div>
+
+                    <div class="highlight-item">
+                        <strong>Based In</strong>
+                        <span>Indonesia</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+
+            <div class="section-label">02 / Technical Skills</div>
+            <h2 class="section-title">Tools & Technologies</h2>
+
+            <p class="section-description">
+                Technologies I am learning and using
+                to develop my Data Engineering skills.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Programming</h3>
+                    <p>Working with programming languages for data processing.</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Database</h3>
+                    <p>Learning relational database design and data management.</p>
+                    <div class="tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Data Processing</h3>
+                    <p>Exploring data cleaning and transformation techniques.</p>
+                    <div class="tags">
+                        <span class="tag">Pandas</span>
+                        <span class="tag">NumPy</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🏢</div>
+                    <h3>Data Warehouse</h3>
+                    <p>Learning analytical data storage and data modeling.</p>
+                    <div class="tags">
+                        <span class="tag">Data Modeling</span>
+                        <span class="tag">ETL / ELT</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔄</div>
+                    <h3>Workflow</h3>
+                    <p>Exploring automated data workflows and orchestration.</p>
+                    <div class="tags">
+                        <span class="tag">Data Pipeline</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Development Tools</h3>
+                    <p>Tools used for coding and project development.</p>
+                    <div class="tags">
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">GitHub</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+
+            <div class="section-label">03 / Featured Work</div>
+            <h2 class="section-title">My Projects</h2>
+
+            <p class="section-description">
+                Hands-on projects focused on data processing,
+                database management, and data engineering.
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-visual">🌤️</div>
+
+                    <div class="project-content">
+                        <span class="project-status">
+                            ● In Progress
+                        </span>
+
+                        <h3>Weather Data Pipeline</h3>
+
+                        <p>
+                            A beginner Data Engineering project
+                            focused on exploring, cleaning, and
+                            transforming hourly weather data
+                            using Python and Pandas.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">CSV</span>
+                        </div>
+
+                        <br>
+
+                        <a href="#" class="project-link">
+                            GitHub Repository ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual">📊</div>
+
+                    <div class="project-content">
+                        <span class="project-status">
+                            ● Planned
+                        </span>
+
+                        <h3>Sales Data Warehouse</h3>
+
+                        <p>
+                            A planned project to explore
+                            relational database design,
+                            SQL transformations, and
+                            analytical data modeling.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Data Warehouse</span>
+                        </div>
+
+                        <br>
+
+                        <a href="#contact" class="project-link">
+                            Coming Soon
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING JOURNEY -->
+    <section id="journey">
+        <div class="container">
+
+            <div class="section-label">04 / Learning Journey</div>
+            <h2 class="section-title">My Development Roadmap</h2>
+
+            <p class="section-description">
+                Continuously learning and improving
+                my technical knowledge in Data Engineering.
+            </p>
+
+            <div class="journey-list">
+
+                <div class="journey-item">
+                    <h3>01. Python & Data Processing</h3>
+                    <p>
+                        Learning Python fundamentals,
+                        Pandas, CSV processing, and data cleaning.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h3>02. SQL & Database Management</h3>
+                    <p>
+                        Learning SQL queries, relational
+                        databases, and database design.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h3>03. ETL / ELT Pipeline</h3>
+                    <p>
+                        Understanding how to extract,
+                        transform, and load data.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h3>04. Data Warehouse</h3>
+                    <p>
+                        Exploring dimensional modeling,
+                        fact tables, and dimension tables.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h3>05. Workflow Automation</h3>
+                    <p>
+                        Exploring orchestration tools
+                        and automated data pipelines.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+
+            <div class="contact-box">
+
+                <div class="section-label">05 / Get In Touch</div>
+
+                <h2 class="section-title">
+                    Let's Connect & Collaborate
+                </h2>
+
+                <p>
+                    Interested in data, technology, and
+                    opportunities to learn and grow together.
+                    Feel free to reach out!
+                </p>
+
+                <div class="hero-buttons" style="justify-content:center">
+                    <a href="mailto:your.email@example.com"
+                       class="btn btn-primary">
+                        Send Email →
+                    </a>
+
+                    <a href="https://github.com/yourusername"
+                       target="_blank"
+                       class="btn btn-outline">
+                        GitHub ↗
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            © <span id="year"></span> Your Name.
+            Built with HTML, CSS & JavaScript.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function() {
+            navLinks.classList.toggle("active");
+        });
+
+        // Close menu after clicking a link
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("active");
+            });
+        });
+
+        // Automatic year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
